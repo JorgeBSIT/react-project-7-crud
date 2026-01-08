@@ -1,0 +1,60 @@
+import axios from "axios";
+import { useEffect, useState } from "react";
+
+interface Student {
+  id: number;
+  name: string;
+  course: string;
+  email: string;
+  phone: string;
+}
+
+function Home() {
+  const [students, setStudents] = useState<Student[]>([]);
+
+  useEffect(() => {
+    axios
+      .get<Student[]>("http://localhost:8800/student")
+      .then((res) => setStudents(res.data))
+      .catch((err) => console.error(err));
+  }, []);
+
+  return (
+    <div>
+      <h1>Student List</h1>
+
+      <button>Add +</button>
+
+      <table border={1} cellPadding={10}>
+        <thead>
+          <tr>
+            <th>Id</th>
+            <th>Name</th>
+            <th>Course</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          {students.map((student) => (
+            <tr key={student.id}>
+              <td>{student.id}</td>
+              <td>{student.name}</td>
+              <td>{student.course}</td>
+              <td>{student.email}</td>
+              <td>{student.phone}</td>
+              <td>
+                <button>Read</button>
+                <button>Update</button>
+                <button>Delete</button>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+export default Home;
