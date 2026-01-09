@@ -16,9 +16,22 @@ function Home() {
   useEffect(() => {
     axios
       .get<Student[]>("http://localhost:8800/student")
-      .then((res) => setStudents(res.data))
-      .catch((err) => console.error(err));
+      .then(res => setStudents(res.data))
+      .catch(err => console.error(err));
   }, []);
+
+  const handleDelete = (id: number) => {
+    if (!window.confirm("Are you sure you want to delete this student?")) return;
+
+    axios
+      .delete(`http://localhost:8800/delete/${id}`)
+      .then(() => {
+        setStudents(prev =>
+          prev.filter(student => student.id !== id)
+        );
+      })
+      .catch(err => console.error(err));
+  };
 
   return (
     <div>
@@ -37,8 +50,9 @@ function Home() {
             <th>Action</th>
           </tr>
         </thead>
+
         <tbody>
-          {students.map((student) => (
+          {students.map(student => (
             <tr key={student.id}>
               <td>{student.id}</td>
               <td>{student.name}</td>
@@ -49,10 +63,16 @@ function Home() {
                 <Link to={`/read/${student.id}`}>
                   <button>Read</button>
                 </Link>
+
                 <Link to={`/update/${student.id}`}>
                   <button>Update</button>
                 </Link>
-                <button>Delete</button>
+
+                <button
+                  onClick={() => handleDelete(student.id)}
+                >
+                  Delete
+                </button>
               </td>
             </tr>
           ))}
