@@ -1,5 +1,6 @@
 import axios from "axios";
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 
 interface Student {
   id: number;
@@ -23,7 +24,7 @@ function Home() {
     <div>
       <h1>Student List</h1>
 
-      <button>Add +</button>
+      <Link to="/create">Add +</Link>
 
       <table border={1} cellPadding={10}>
         <thead>
